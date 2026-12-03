@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lonchería Adelita | Antojitos y Comida Tradicional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-crema: #FFF9F0;
+      --bg-tarjeta: #FFFFFF;
+      --rojo-mexicano: #C82333;
+      --naranja-salsa: #E85D04;
+      --amarillo-maiz: #F4A261;
+      --verde-cilantro: #2A9D8F;
+      --texto-oscuro: #2B1E16;
+      --texto-suave: #6C584C;
+      --borde-suave: #EADBC8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-crema);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Fraunces', serif;
+    }
+
+    /* NAVEGACIÓN */
+    header {
+      background-color: var(--rojo-mexicano);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #FFF;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: #FFD166;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    /* PORTADA (HERO) CON ADELITA Y EL SOMBRERO */
+    .hero {
+      background: linear-gradient(135deg, #9E1B24 0%, #D9381E 100%);
+      color: white;
+      padding: 4rem 1.5rem;
+      position: relative;
+      border-bottom: 6px solid #FFD166;
+    }
+
+    .hero-layout {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .hero-side-img {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 4px solid #FFD166;
+      border-radius: 26px;
+      padding: 8px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .hero-side-img.left {
+      transform: rotate(-5deg);
+    }
+
+    .hero-side-img.right {
+      transform: rotate(5deg);
+    }
+
+    .hero-side-img:hover {
+      transform: scale(1.05) rotate(0deg);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: #FFD166;
+      color: var(--texto-oscuro);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+
+    .hero-quote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      color: #FFE8A3;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background-color: #FFD166;
+      color: var(--texto-oscuro);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+    }
+
+    /* CONTENEDOR PRINCIPAL DEL MENÚ CON MARCO / CONTORNO */
+    .menu-wrapper {
+      position: relative;
+      max-width: 1200px;
+      margin: 3.5rem auto;
+      padding: 3.5rem 2rem;
+      border: 3px dashed var(--amarillo-maiz);
+      border-radius: 28px;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* IMÁGENES EN LAS 4 PUNTAS DEL CONTORNO DEL MENÚ */
+    .contorno-img {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 3px solid var(--amarillo-maiz);
+      padding: 6px;
+      box-shadow: 0 8px 18px rgba(43, 30, 22, 0.14);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .contorno-top-left {
+      top: -42px;
+      left: 28px;
+      transform: rotate(-7deg);
+    }
+
+    .contorno-top-right {
+      top: -42px;
+      right: 28px;
+      transform: rotate(7deg);
+    }
+
+    .contorno-bottom-left {
+      bottom: -42px;
+      left: 28px;
+      transform: rotate(6deg);
+    }
+
+    .contorno-bottom-right {
+      bottom: -42px;
+      right: 28px;
+      transform: rotate(-6deg);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.3rem;
+      color: var(--rojo-mexicano);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title p {
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+    }
+
+    /* FILTROS DE MENÚ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-tarjeta);
+      border: 2px solid var(--borde-suave);
+      color: var(--texto-oscuro);
+      padding: 0.55rem 1.15rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--rojo-mexicano);
+      border-color: var(--rojo-mexicano);
+      color: white;
+    }
+
+    /* CUADRÍCULA DEL MENÚ EMPAREJADA (3 COLUMNAS EN ESCRITORIO) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .menu-card {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 20px rgba(43, 30, 22, 0.05);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed var(--borde-suave);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.45rem;
+      color: var(--naranja-salsa);
+    }
+
+    .badge-tag {
+      background-color: #FFF3CD;
+      color: #856404;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #F7EFE5;
+      font-size: 0.98rem;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-weight: 600;
+    }
+
+    .item-sub {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-weight: 400;
+    }
+
+    .item-price {
+      font-weight: 700;
+      color: var(--rojo-mexicano);
+      white-space: nowrap;
+      margin-left: 0.75rem;
+    }
+
+    /* SECCIÓN UBICACIÓN Y CONTACTO */
+    .info-section {
+      background-color: #F4E8D8;
+      border-top: 2px solid var(--borde-suave);
+      border-bottom: 2px solid var(--borde-suave);
+      padding: 3.5rem 1.5rem;
+    }
+
+    .info-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .info-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .info-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-box h3 {
+      color: var(--rojo-mexicano);
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .info-box p {
+      color: var(--texto-suave);
+      margin-bottom: 1rem;
+    }
+
+    /* BOTÓN FLOTANTE DE WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: #25D366;
+      color: white;
+      padding: 0.85rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background-color: var(--texto-oscuro);
+      color: #EADBC8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    footer .footer-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      color: #FFD166;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 980px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-side-img {
+        width: 130px;
+        height: 130px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .hero-side-img {
+        width: 115px;
+        height: 115px;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .contorno-img {
+        width: 72px;
+        height: 72px;
+      }
+      .menu-wrapper {
+        margin: 2.5rem 1rem;
+        padding: 2.8rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">Lonchería <span>Adelita</span></a>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#ubicacion">Ubicación y Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA CON ADELITA Y SOMBRERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-layout">
+      <img src="img/adelita.jpg" alt="Adelita" class="hero-side-img left" onerror="this.style.display='none'">
+
+      <div>
+        <span class="hero-badge">Sabor Tradicional Hecho al Momento</span>
+        <h1>Lonchería Adelita</h1>
+        <p class="hero-quote">“Te Extraño Mucho Como Un Panucho”</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Ver Menú Completo</a>
+          <a href="https://wa.me/529971057078?text=Hola%20Loncher%C3%ADa%20Adelita,%20me%20gustar%C3%ADa%20hacer%20un%20pedido:" target="_blank" class="btn btn-whatsapp">
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <img src="img/sombrero.jpg" alt="Sombrero mexicano" class="hero-side-img right" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- SECCIÓN MENÚ CON IMÁGENES EN LAS 4 PUNTAS -->
+  <main id="menu" class="menu-wrapper">
+
+    <!-- 4 PUNTAS DEL CONTORNO: PANUCHOS, TORTAS, TACOS Y SALBUTES -->
+    <img src="img/panuchos.jpg" alt="Panuchos" class="contorno-img contorno-top-left" onerror="this.style.display='none'">
+    <img src="img/tortas.jpg" alt="Tortas" class="contorno-img contorno-top-right" onerror="this.style.display='none'">
+    <img src="img/tacos.jpg" alt="Tacos" class="contorno-img contorno-bottom-left" onerror="this.style.display='none'">
+    <img src="img/salbutes.jpg" alt="Salbutes" class="contorno-img contorno-bottom-right" onerror="this.style.display='none'">
+
+    <div class="section-title">
+      <h2>Nuestro Menú</h2>
+      <p>Ordenado de mayor a menor variedad para que encuentres tu antojo al instante</p>
+    </div>
+
+    <!-- BOTONES DE FILTRO -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="tortas">Tortas</button>
+      <button class="filter-btn" data-filter="tacos">Tacos</button>
+      <button class="filter-btn" data-filter="panuchos-salbutes">Panuchos y Salbutes</button>
+      <button class="filter-btn" data-filter="empanadas-sopes">Empanadas y Sopes</button>
+      <button class="filter-btn" data-filter="hamburguesas-perritos">Hamburguesas y Perritos</button>
+      <button class="filter-btn" data-filter="antojitos-ordenes">Órdenes y Extras</button>
+    </div>
+
+    <!-- CUADRÍCULA DEL MENÚ (MAYOR VARIEDAD ARRIBA, MENOR VARIEDAD ABAJO) -->
+    <div class="menu-grid">
+
+      <!-- 1. EMPANADAS (6 opciones) -->
+      <article class="menu-card" data-category="empanadas-sopes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Empanadas</h3>
+            <span class="badge-tag">6 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">De Pollo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Jamón y Queso</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Molida con Queso Manchego</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Frijol</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 2. TORTAS (6 opciones) -->
+      <article class="menu-card" data-category="tortas">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Tortas</h3>
+            <span class="badge-tag">6 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Jamón y Queso</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Salchicha</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Especiales</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. ÓRDENES -->
+      <article class="menu-card" data-category="antojitos-ordenes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Órdenes</h3>
+            <span class="badge-tag">4 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Orden de Nachos</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Orden de Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Orden de Sincronizada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Orden de Caldo</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 4. SALBUTES (4 opciones) -->
+      <article class="menu-card" data-category="panuchos-salbutes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Salbutes</h3>
+            <span class="badge-tag">4 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Simples</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 5. PANUCHOS (3 opciones) -->
+      <article class="menu-card" data-category="panuchos-salbutes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Panuchos</h3>
+            <span class="badge-tag">3 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Simples</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 6. TACOS (Normales y Especiales) -->
+      <article class="menu-card" data-category="tacos">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Tacos</h3>
+            <span class="badge-tag">Maíz o Harina</span>
+          </div>
+          <ul class="menu-list">
+            <li>
+              <div>
+                <span class="item-name">Tacos Normales</span>
+                <span class="item-sub">Tortilla de Maíz o Harina</span>
+              </div>
+              <span class="item-price">$ --</span>
+            </li>
+            <li>
+              <div>
+                <span class="item-name">Tacos Especiales</span>
+                <span class="item-sub">Tortilla de Maíz o Harina</span>
+              </div>
+              <span class="item-price">$ --</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 7. SOPES (subió a este lugar) -->
+      <article class="menu-card" data-category="empanadas-sopes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Sopes</h3>
+            <span class="badge-tag">2 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 8. HAMBURGUESAS (2 opciones) -->
+      <article class="menu-card" data-category="hamburguesas-perritos">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Hamburguesas</h3>
+            <span class="badge-tag">2 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Especial de Salchicha</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Especial de Carne Asada</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 9. PERRITOS (2 opciones) -->
+      <article class="menu-card" data-category="hamburguesas-perritos">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>Perritos</h3>
+            <span class="badge-tag">2 opciones</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Normales</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Especiales</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 10. TAMBIÉN CONTAMOS CON (pasó al final) -->
+      <article class="menu-card" data-category="antojitos-ordenes">
+        <div class="card-top">
+          <div class="card-header">
+            <h3>También contamos con</h3>
+            <span class="badge-tag">Calientitas</span>
+          </div>
+          <ul class="menu-list">
+            <li><span class="item-name">Burritas</span><span class="item-price">$ --</span></li>
+            <li>
+              <div>
+                <span class="item-name">Flautas</span>
+                <span class="item-sub">De Pollo o Salchicha</span>
+              </div>
+              <span class="item-price">$ --</span>
+            </li>
+            <li><span class="item-name">Quesadillas</span><span class="item-price">$ --</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- SECCIÓN UBICACIÓN Y CONTACTO -->
+  <section id="ubicacion" class="info-section">
+    <div class="info-inner">
+      <div class="section-title">
+        <h2>Visítanos o Haz tu Pedido</h2>
+        <p>Estamos listos para atenderte como te mereces</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-icon">📍</div>
+          <h3>Ubicación</h3>
+          <p><strong>C. 19 x 38 y 40</strong></p>
+          <a href="https://maps.app.goo.gl/D3mpXeeeNtK2p4wV7?g_st=aw" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;">Ver en el Mapa</a>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">📞</div>
+          <h3>Teléfono y Pedidos</h3>
+          <p><strong>997 105 7078</strong></p>
+          <a href="tel:9971057078" class="btn btn-primary" style="font-size: 0.9rem;">Llamar Ahora</a>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">🕒</div>
+          <h3>Horario de Atención</h3>
+          <p>Lunes a Domingo<br><strong>7:00 PM – 11:40 PM</strong> <em>(Edita tu horario aquí)</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/529971057078?text=Hola%20Loncher%C3%ADa%20Adelita,%20me%20gustar%C3%ADa%20hacer%20un%20pedido:" target="_blank" class="whatsapp-float">
+    💬 Pedir al 997 105 7078
+  </a>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p class="footer-quote">“Te Extraño Mucho Como Un Panucho”</p>
+    <p>&copy; 2026 Lonchería Adelita • C. 19 x 38 y 40 • Tel: 997 105 7078</p>
+  </footer>
+
+  <!-- JAVASCRIPT PARA FILTRAR EL MENÚ -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        menuCards.forEach(card => {
+          if (filterValue === 'todos' || card.getAttribute('data-category') === filterValue) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
