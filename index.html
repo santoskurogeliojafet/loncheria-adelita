@@ -56,16 +56,16 @@
     .nav-container {
       max-width: 1150px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .logo {
-      font-size: 1.6rem;
+      font-size: clamp(1.35rem, 4vw, 1.65rem);
       font-weight: 900;
       color: #FFF;
       text-decoration: none;
@@ -79,15 +79,16 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: white;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: opacity 0.2s;
     }
 
@@ -100,7 +101,7 @@
     .hero {
       background: linear-gradient(135deg, #9E1B24 0%, #D9381E 100%);
       color: white;
-      padding: 4rem 1.5rem;
+      padding: 3.5rem 1.25rem;
       position: relative;
       border-bottom: 6px solid #FFD166;
     }
@@ -144,7 +145,7 @@
       background-color: #FFD166;
       color: var(--texto-oscuro);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       padding: 0.35rem 1rem;
       border-radius: 50px;
       margin-bottom: 1rem;
@@ -153,7 +154,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
       margin-bottom: 0.75rem;
       line-height: 1.1;
     }
@@ -161,7 +162,7 @@
     .hero-quote {
       font-family: 'Fraunces', serif;
       font-style: italic;
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
       color: #FFE8A3;
       margin-bottom: 1.75rem;
     }
@@ -176,15 +177,16 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.6rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 10px;
       font-weight: 700;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
       cursor: pointer;
       border: none;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .btn:hover {
@@ -202,53 +204,53 @@
       color: white;
     }
 
-    /* CONTENEDOR PRINCIPAL DEL MENÚ CON MARCO / CONTORNO */
+    /* CONTENEDOR PRINCIPAL DEL MENÚ */
     .menu-wrapper {
       position: relative;
       max-width: 1200px;
-      margin: 3.5rem auto;
-      padding: 3.5rem 2rem;
+      margin: 6rem auto 5.5rem;
+      padding: 5.5rem 2rem 4.5rem;
       border: 3px dashed var(--amarillo-maiz);
       border-radius: 28px;
       background-color: rgba(255, 255, 255, 0.65);
     }
 
-    /* IMÁGENES EN LAS 4 PUNTAS DEL CONTORNO DEL MENÚ */
+    /* IMÁGENES EN LAS 4 PUNTAS SIN CONTORNO (EL DOBLE DE GRANDES) */
     .contorno-img {
       position: absolute;
-      width: 104px;
-      height: 104px;
+      width: 208px;
+      height: 208px;
       object-fit: contain;
-      border-radius: 18px;
-      background: #FFFFFF;
-      border: 3px solid var(--amarillo-maiz);
-      padding: 6px;
-      box-shadow: 0 8px 18px rgba(43, 30, 22, 0.14);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
       z-index: 5;
       pointer-events: none;
     }
 
     .contorno-top-left {
-      top: -42px;
-      left: 28px;
+      top: -88px;
+      left: 20px;
       transform: rotate(-7deg);
     }
 
     .contorno-top-right {
-      top: -42px;
-      right: 28px;
+      top: -88px;
+      right: 20px;
       transform: rotate(7deg);
     }
 
     .contorno-bottom-left {
-      bottom: -42px;
-      left: 28px;
+      bottom: -88px;
+      left: 20px;
       transform: rotate(6deg);
     }
 
     .contorno-bottom-right {
-      bottom: -42px;
-      right: 28px;
+      bottom: -88px;
+      right: 20px;
       transform: rotate(-6deg);
     }
 
@@ -258,14 +260,14 @@
     }
 
     .section-title h2 {
-      font-size: 2.3rem;
+      font-size: clamp(1.85rem, 4vw, 2.3rem);
       color: var(--rojo-mexicano);
       margin-bottom: 0.4rem;
     }
 
     .section-title p {
       color: var(--texto-suave);
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
     }
 
     /* FILTROS DE MENÚ */
@@ -335,13 +337,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       border-bottom: 2px dashed var(--borde-suave);
       padding-bottom: 0.75rem;
       margin-bottom: 1rem;
     }
 
     .card-header h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--naranja-salsa);
     }
 
@@ -365,7 +368,7 @@
       align-items: baseline;
       padding: 0.5rem 0;
       border-bottom: 1px solid #F7EFE5;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .menu-list li:last-child {
@@ -378,7 +381,7 @@
 
     .item-sub {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--texto-suave);
       font-weight: 400;
     }
@@ -395,7 +398,7 @@
       background-color: #F4E8D8;
       border-top: 2px solid var(--borde-suave);
       border-bottom: 2px solid var(--borde-suave);
-      padding: 3.5rem 1.5rem;
+      padding: 3.5rem 1.25rem;
     }
 
     .info-inner {
@@ -405,13 +408,13 @@
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
     }
 
     .info-box {
       background: white;
-      padding: 2rem;
+      padding: 2rem 1.5rem;
       border-radius: 16px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.04);
@@ -436,13 +439,14 @@
     /* BOTÓN FLOTANTE DE WHATSAPP */
     .whatsapp-float {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 18px;
+      right: 18px;
       background-color: #25D366;
       color: white;
-      padding: 0.85rem 1.3rem;
+      padding: 0.8rem 1.2rem;
       border-radius: 50px;
       font-weight: 700;
+      font-size: 0.92rem;
       text-decoration: none;
       box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
       z-index: 999;
@@ -461,50 +465,119 @@
       background-color: var(--texto-oscuro);
       color: #EADBC8;
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 2.5rem 1.25rem 5rem;
     }
 
     footer .footer-quote {
       font-family: 'Fraunces', serif;
-      font-size: 1.3rem;
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
       color: #FFD166;
       margin-bottom: 0.5rem;
     }
 
     footer p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       opacity: 0.85;
     }
 
+    /* TABLETA (HASTA 980PX) */
     @media (max-width: 980px) {
       .menu-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.35rem;
+      }
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.35rem;
       }
       .hero-side-img {
-        width: 130px;
-        height: 130px;
+        width: 135px;
+        height: 135px;
+      }
+      .contorno-img {
+        width: 172px;
+        height: 172px;
+      }
+      .contorno-top-left,
+      .contorno-top-right {
+        top: -74px;
+      }
+      .contorno-bottom-left,
+      .contorno-bottom-right {
+        bottom: -74px;
+      }
+      .menu-wrapper {
+        margin: 5rem 1.25rem 4.5rem;
+        padding: 4.5rem 1.5rem 3.5rem;
       }
     }
 
+    /* MÓVIL (HASTA 680PX) */
     @media (max-width: 680px) {
+      .nav-container {
+        justify-content: center;
+        padding: 0.8rem 1rem;
+      }
+      nav ul {
+        gap: 0.9rem;
+        justify-content: center;
+      }
+      .hero {
+        padding: 2.5rem 1rem;
+      }
       .hero-layout {
         grid-template-columns: 1fr;
         justify-items: center;
+        gap: 1.25rem;
       }
       .hero-side-img {
-        width: 115px;
-        height: 115px;
+        width: 112px;
+        height: 112px;
       }
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
-      .contorno-img {
-        width: 72px;
-        height: 72px;
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
       }
       .menu-wrapper {
-        margin: 2.5rem 1rem;
-        padding: 2.8rem 1.1rem;
+        margin: 4.2rem 0.85rem 3.8rem;
+        padding: 3.8rem 0.95rem 3rem;
+        border-radius: 20px;
+      }
+      .menu-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+      .menu-card {
+        padding: 1.35rem;
+      }
+      .contorno-img {
+        width: 128px;
+        height: 128px;
+      }
+      .contorno-top-left,
+      .contorno-top-right {
+        top: -58px;
+      }
+      .contorno-bottom-left,
+      .contorno-bottom-right {
+        bottom: -58px;
+      }
+      .contorno-top-left,
+      .contorno-bottom-left {
+        left: 10px;
+      }
+      .contorno-top-right,
+      .contorno-bottom-right {
+        right: 10px;
+      }
+      .whatsapp-float {
+        bottom: 14px;
+        right: 14px;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
       }
     }
   </style>
@@ -775,7 +848,7 @@
         <div class="info-box">
           <div class="info-icon">🕒</div>
           <h3>Horario de Atención</h3>
-          <p>Lunes a Domingo<br><strong>7:00 PM – 11:40 PM</strong> <em>(Edita tu horario aquí)</em></p>
+          <p>Lunes a Domingo<br><strong>7:00 PM – 11:40 PM</strong></p>
         </div>
       </div>
     </div>
