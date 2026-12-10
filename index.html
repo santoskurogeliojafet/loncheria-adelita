@@ -215,43 +215,32 @@
       background-color: rgba(255, 255, 255, 0.65);
     }
 
-    /* IMÁGENES EN LAS 4 PUNTAS SIN CONTORNO (EL DOBLE DE GRANDES) */
+    /* FILA DE IMÁGENES (PANUCHOS, TORTAS, TACOS, SALBUTES) EN LA PARTE SUPERIOR */
+    .contorno-fila {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.75rem;
+      margin-top: -9.5rem;
+      margin-bottom: 1.5rem;
+      pointer-events: none;
+    }
+
+    /* TODAS LAS IMÁGENES DE LA FILA: MISMO ANCHO Y MISMO ALTO */
     .contorno-img {
-      position: absolute;
-      width: 208px;
-      height: 208px;
-      object-fit: contain;
+      width: 170px;
+      height: 170px;
+      flex: 0 0 170px;
+      object-fit: cover;
+      object-position: center;
       background: transparent;
       border: none;
       border-radius: 0;
       padding: 0;
       box-shadow: none;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .contorno-top-left {
-      top: -88px;
-      left: 20px;
       transform: rotate(-7deg);
-    }
-
-    .contorno-top-right {
-      top: -88px;
-      right: 20px;
-      transform: rotate(7deg);
-    }
-
-    .contorno-bottom-left {
-      bottom: -88px;
-      left: 20px;
-      transform: rotate(6deg);
-    }
-
-    .contorno-bottom-right {
-      bottom: -88px;
-      right: 20px;
-      transform: rotate(-6deg);
     }
 
     .section-title {
@@ -299,7 +288,7 @@
       color: white;
     }
 
-    /* CUADRÍCULA DEL MENÚ EMPAREJADA (3 COLUMNAS EN ESCRITORIO) */
+    /* CUADRÍCULA DEL MENÚ (3 COLUMNAS EN ESCRITORIO) */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -494,21 +483,18 @@
         width: 135px;
         height: 135px;
       }
-      .contorno-img {
-        width: 172px;
-        height: 172px;
-      }
-      .contorno-top-left,
-      .contorno-top-right {
-        top: -74px;
-      }
-      .contorno-bottom-left,
-      .contorno-bottom-right {
-        bottom: -74px;
-      }
       .menu-wrapper {
         margin: 5rem 1.25rem 4.5rem;
         padding: 4.5rem 1.5rem 3.5rem;
+      }
+      .contorno-fila {
+        gap: 1rem;
+        margin-top: -8rem;
+      }
+      .contorno-img {
+        width: 130px;
+        height: 130px;
+        flex: 0 0 130px;
       }
     }
 
@@ -553,25 +539,15 @@
       .menu-card {
         padding: 1.35rem;
       }
+      .contorno-fila {
+        gap: 0.3rem;
+        margin-top: -4.5rem;
+        margin-bottom: 1rem;
+      }
       .contorno-img {
-        width: 128px;
-        height: 128px;
-      }
-      .contorno-top-left,
-      .contorno-top-right {
-        top: -58px;
-      }
-      .contorno-bottom-left,
-      .contorno-bottom-right {
-        bottom: -58px;
-      }
-      .contorno-top-left,
-      .contorno-bottom-left {
-        left: 10px;
-      }
-      .contorno-top-right,
-      .contorno-bottom-right {
-        right: 10px;
+        width: 78px;
+        height: 78px;
+        flex: 0 0 78px;
       }
       .whatsapp-float {
         bottom: 14px;
@@ -619,14 +595,16 @@
     </div>
   </section>
 
-  <!-- SECCIÓN MENÚ CON IMÁGENES EN LAS 4 PUNTAS -->
+  <!-- SECCIÓN MENÚ -->
   <main id="menu" class="menu-wrapper">
 
-    <!-- 4 PUNTAS DEL CONTORNO: PANUCHOS, TORTAS, TACOS Y SALBUTES -->
-    <img src="img/panuchos.jpg" alt="Panuchos" class="contorno-img contorno-top-left" onerror="this.style.display='none'">
-    <img src="img/tortas.jpg" alt="Tortas" class="contorno-img contorno-top-right" onerror="this.style.display='none'">
-    <img src="img/tacos.jpg" alt="Tacos" class="contorno-img contorno-bottom-left" onerror="this.style.display='none'">
-    <img src="img/salbutes.jpg" alt="Salbutes" class="contorno-img contorno-bottom-right" onerror="this.style.display='none'">
+    <!-- FILA DE IMÁGENES: PANUCHOS, TORTAS, TACOS Y SALBUTES -->
+    <div class="contorno-fila">
+      <img src="img/panuchos.jpg" alt="Panuchos" class="contorno-img" onerror="this.style.display='none'">
+      <img src="img/tortas.jpg" alt="Tortas" class="contorno-img" onerror="this.style.display='none'">
+      <img src="img/tacos.jpg" alt="Tacos" class="contorno-img" onerror="this.style.display='none'">
+      <img src="img/salbutes.jpg" alt="Salbutes" class="contorno-img" onerror="this.style.display='none'">
+    </div>
 
     <div class="section-title">
       <h2>Nuestro Menú</h2>
@@ -644,10 +622,10 @@
       <button class="filter-btn" data-filter="antojitos-ordenes">Órdenes y Extras</button>
     </div>
 
-    <!-- CUADRÍCULA DEL MENÚ (MAYOR VARIEDAD ARRIBA, MENOR VARIEDAD ABAJO) -->
+    <!-- CUADRÍCULA DEL MENÚ -->
     <div class="menu-grid">
 
-      <!-- 1. EMPANADAS (6 opciones) -->
+      <!-- 1. EMPANADAS -->
       <article class="menu-card" data-category="empanadas-sopes">
         <div class="card-top">
           <div class="card-header">
@@ -665,7 +643,7 @@
         </div>
       </article>
 
-      <!-- 2. TORTAS (6 opciones) -->
+      <!-- 2. TORTAS -->
       <article class="menu-card" data-category="tortas">
         <div class="card-top">
           <div class="card-header">
@@ -699,7 +677,7 @@
         </div>
       </article>
 
-      <!-- 4. SALBUTES (4 opciones) -->
+      <!-- 4. SALBUTES -->
       <article class="menu-card" data-category="panuchos-salbutes">
         <div class="card-top">
           <div class="card-header">
@@ -715,7 +693,7 @@
         </div>
       </article>
 
-      <!-- 5. PANUCHOS (3 opciones) -->
+      <!-- 5. PANUCHOS -->
       <article class="menu-card" data-category="panuchos-salbutes">
         <div class="card-top">
           <div class="card-header">
@@ -730,7 +708,7 @@
         </div>
       </article>
 
-      <!-- 6. TACOS (Normales y Especiales) -->
+      <!-- 6. TACOS -->
       <article class="menu-card" data-category="tacos">
         <div class="card-top">
           <div class="card-header">
@@ -756,7 +734,7 @@
         </div>
       </article>
 
-      <!-- 7. SOPES (subió a este lugar) -->
+      <!-- 7. SOPES -->
       <article class="menu-card" data-category="empanadas-sopes">
         <div class="card-top">
           <div class="card-header">
@@ -770,7 +748,7 @@
         </div>
       </article>
 
-      <!-- 8. HAMBURGUESAS (2 opciones) -->
+      <!-- 8. HAMBURGUESAS -->
       <article class="menu-card" data-category="hamburguesas-perritos">
         <div class="card-top">
           <div class="card-header">
@@ -784,7 +762,7 @@
         </div>
       </article>
 
-      <!-- 9. PERRITOS (2 opciones) -->
+      <!-- 9. PERRITOS -->
       <article class="menu-card" data-category="hamburguesas-perritos">
         <div class="card-top">
           <div class="card-header">
@@ -798,7 +776,7 @@
         </div>
       </article>
 
-      <!-- 10. TAMBIÉN CONTAMOS CON (pasó al final) -->
+      <!-- 10. TAMBIÉN CONTAMOS CON -->
       <article class="menu-card" data-category="antojitos-ordenes">
         <div class="card-top">
           <div class="card-header">
