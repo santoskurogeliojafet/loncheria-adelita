@@ -325,8 +325,10 @@
 
     .card-header {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
+      text-align: center;
       gap: 0.5rem;
       border-bottom: 2px dashed var(--borde-suave);
       padding-bottom: 0.75rem;
@@ -354,7 +356,8 @@
 
     .menu-list li {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       align-items: baseline;
       padding: 0.5rem 0;
       border-bottom: 1px solid #F7EFE5;
@@ -374,13 +377,6 @@
       font-size: 0.84rem;
       color: var(--texto-suave);
       font-weight: 400;
-    }
-
-    .item-price {
-      font-weight: 700;
-      color: var(--rojo-mexicano);
-      white-space: nowrap;
-      margin-left: 0.75rem;
     }
 
     /* SECCIÓN UBICACIÓN Y CONTACTO */
@@ -585,7 +581,7 @@
       }
       .card-header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 0.3rem;
         padding-bottom: 0.5rem;
         margin-bottom: 0.5rem;
@@ -605,10 +601,6 @@
       }
       .item-sub {
         font-size: 0.66rem;
-      }
-      .item-price {
-        margin-left: 0.3rem;
-        font-size: 0.74rem;
       }
       .filter-bar {
         gap: 0.4rem;
@@ -760,12 +752,12 @@
             <span class="badge-tag">6 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">De Pollo</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Jamón y Queso</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Molida con Queso Manchego</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Frijol</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">De Pollo</span></li>
+            <li><span class="item-name">Jamón y Queso</span></li>
+            <li><span class="item-name">Carne Molida</span></li>
+            <li><span class="item-name">Carne Molida con Queso Manchego</span></li>
+            <li><span class="item-name">Frijol</span></li>
+            <li><span class="item-name">Carne Asada</span></li>
           </ul>
         </div>
       </article>
@@ -778,12 +770,12 @@
             <span class="badge-tag">6 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Jamón y Queso</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Salchicha</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Especiales</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne Asada</span></li>
+            <li><span class="item-name">Jamón y Queso</span></li>
+            <li><span class="item-name">Carne de Pollo</span></li>
+            <li><span class="item-name">Salchicha</span></li>
+            <li><span class="item-name">Carne Molida</span></li>
+            <li><span class="item-name">Especiales</span></li>
           </ul>
         </div>
       </article>
@@ -796,10 +788,10 @@
             <span class="badge-tag">4 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Orden de Nachos</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Orden de Carne Asada</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Orden de Sincronizada</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Orden de Caldo</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Orden de Nachos</span></li>
+            <li><span class="item-name">Orden de Carne Asada</span></li>
+            <li><span class="item-name">Orden de Sincronizada</span></li>
+            <li><span class="item-name">Orden de Caldo</span></li>
           </ul>
         </div>
       </article>
@@ -812,10 +804,10 @@
             <span class="badge-tag">4 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Molida</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Simples</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne de Pollo</span></li>
+            <li><span class="item-name">Carne Asada</span></li>
+            <li><span class="item-name">Carne Molida</span></li>
+            <li><span class="item-name">Simples</span></li>
           </ul>
         </div>
       </article>
@@ -828,9 +820,9 @@
             <span class="badge-tag">3 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Simples</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne de Pollo</span></li>
+            <li><span class="item-name">Carne Asada</span></li>
+            <li><span class="item-name">Simples</span></li>
           </ul>
         </div>
       </article>
@@ -848,14 +840,12 @@
                 <span class="item-name">Tacos Normales</span>
                 <span class="item-sub">Tortilla de Maíz o Harina</span>
               </div>
-              <span class="item-price">$ --</span>
             </li>
             <li>
               <div>
                 <span class="item-name">Tacos Especiales</span>
                 <span class="item-sub">Tortilla de Maíz o Harina</span>
               </div>
-              <span class="item-price">$ --</span>
             </li>
           </ul>
         </div>
@@ -869,8 +859,8 @@
             <span class="badge-tag">2 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Carne de Pollo</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Carne de Pollo</span></li>
+            <li><span class="item-name">Carne Asada</span></li>
           </ul>
         </div>
       </article>
@@ -883,8 +873,8 @@
             <span class="badge-tag">2 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Especial de Salchicha</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Especial de Carne Asada</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Especial de Salchicha</span></li>
+            <li><span class="item-name">Especial de Carne Asada</span></li>
           </ul>
         </div>
       </article>
@@ -897,8 +887,8 @@
             <span class="badge-tag">2 opciones</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Normales</span><span class="item-price">$ --</span></li>
-            <li><span class="item-name">Especiales</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Normales</span></li>
+            <li><span class="item-name">Especiales</span></li>
           </ul>
         </div>
       </article>
@@ -911,15 +901,14 @@
             <span class="badge-tag">Calientitas</span>
           </div>
           <ul class="menu-list">
-            <li><span class="item-name">Burritas</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Burritas</span></li>
             <li>
               <div>
                 <span class="item-name">Flautas</span>
                 <span class="item-sub">De Pollo o Salchicha</span>
               </div>
-              <span class="item-price">$ --</span>
             </li>
-            <li><span class="item-name">Quesadillas</span><span class="item-price">$ --</span></li>
+            <li><span class="item-name">Quesadillas</span></li>
           </ul>
         </div>
       </article>
@@ -954,7 +943,7 @@
           <div class="info-icon">🕒</div>
           <h3>Horario de Atención</h3>
           <p>Lunes a Domingo Turno Vespertino<br><strong>7:00 PM – 11:40 PM</strong></p>
-          <p>&</p>
+          <p>&amp;</p>
           <p>Lunes a Domingo Turno Matutino<br><strong>7:00 AM – 12:00 PM</strong></p>
         </div>
       </div>
